@@ -1,41 +1,51 @@
 # EPSU Gang 🎮🏠 (notes for the next AI)
 
-My dorm as a game level: modeled in **Blender 5.3.1**, walked in **Godot 4.8** (Windows). Project root: `D:\Projects\EPSUG`.
+My dorm and campus as a game level: modeled in **Blender 5.3.1**, walked in **Godot 4.8** (Windows). Project root: `D:\Projects\EPSUG`.
 
 ## How to help me 🤝
 - Funny, simple English with emojis. **One step at a time**
+- Follow my `rules.txt` (full files, full paths, max 20 lines per reply, you only give choices)
 - Give full paste-and-run Python scripts. I don't edit code by hand
-- To get info, the script copies it to the clipboard, so I only press `Ctrl + V`
-- Long jobs need a visible progress bar or status, or I close Blender 😁
+- Scripts copy needed info to the clipboard; long jobs show progress
 
-## Folders 📁
-- `.uv/` unknown, not checked yet
-- `Godot/` Godot exe files and `_sc_` (self-contained mode)
-- `Models/` `test.blend` (**original, edit this one**), `test_bake.blend` and `test_fix_room.blend` (script copies), `baked/`
-- `Game/` Godot project, **Compatibility** renderer, scene `dorm.tscn` (if saved)
-- `textures/` plain PNGs
+## Files 📁
+- `Models/test.blend`: original dorm room, edit this one
+- `Models/baked/`: baked textures and the OLD `room.glb` (has room bugs)
+- `Models/Compounds/Dormitory.blend`: compound 1 block model
+- `Models/Compounds/BuildCompound1.py`: builds compound 1 from my screenshots and measurements
+- `game/`: Godot project (Compatibility renderer); `node_3d.tscn` is a scene, `room.glb` the room model
+- `textures/`: plain PNGs
+- `Godot/`: Godot program files
+- `README.md`: this handover
 
-`Models/baked/` on 1 Jan 2027: beds.png, details.png, furniture.png, room.png, room.glb.
+## Built ✅
+- Dorm room with baked light, looks very good in Godot
+- Compound 1 blocks: MyDorm, NextDorm, FrontBuilding, RingBuilding (courtyard), BlueBuilding, RedHouse
+- Rough shapes: BigHall, HallAnnex, RedHouseSouth, GreyHouse, sheds, roads, court
+- Ground has holes for roads and court, so no zebra stripes 🦓
+- Trees removed
 
-⚠️ **This `room.glb` (2:25 PM, 10.8 MB) is the OLD one with the room bugs.** The fixed room is `room_v2.glb`, which is not in `baked/` now. A copy should be in `Game/`. Keep it!
+## Heights 📏
+- Dorms, FrontBuilding, BlueBuilding, RedHouse: 26.5 m (ground + 4, 5.3 m each)
+- RingBuilding: 13.25 m; the others are guesses
 
-## Problems and fixes 🐛
-1. **Pink textures** (files moved): File → External Data → Find Missing Files. Renamed `wall.jpg` to PNG by "Save as" in Paint.
-2. **Godot light bake was ugly:** bake in Blender (Cycles, Combined, 128 samples), export unlit `.glb`.
-3. **Progress bar fills once per object** (130 objects). CPU bake took about 1.5 to 2 hours.
-4. **White block above the bunk, floor tiles on the window wall:** Smart UV Project made room pieces overlap in `room.png`. Fix: own UV packing, one piece per face.
-5. **Room re-bake was fully black:** at 4096 px Cycles failed to open its temp tile file. Fix: `scene.cycles.use_auto_tile = False`. Errors show in Window → Toggle System Console.
+## Working paths 🛠️
+- Blender Text Editor → paste `BuildCompound1.py` → Run; it replaces only the `Compound1` collection
+- Google Maps "measure distance" screenshots give much better shapes than the tilted satellite photo
 
-## Scripts 🤖
-- `bake_room.py`: bakes all 4 groups (room, furniture, details, beds) at 2048. It still has the overlap bug for the room.
-- `fix_room.py` (final version): run from `test.blend`, re-bakes only the room (7 objects) at 4096, reuses the other groups from `baked/room.glb`, writes `room_hd.png` and `room_v2.glb`. No progress bar, only status text.
-- Keep `baked/room.glb`: `fix_room.py` needs it.
+## Observed problems 🐛
+- Tilted satellite photo shifts tall roofs, so eyeballed positions are a few meters off
+- NextDorm to BlueBuilding is 24.4 m in the model, measured 39.16 m
+- Some corners of BigHall, HallAnnex and RedHouse hang past the ground edge
+- 26.5 m may be too tall: the room model has 3 m walls (3.3 m floors would give 16.5 m)
+- Old fixes: pink textures → File → External Data → Find Missing Files
+- Old fixes: black 4096 bake → `scene.cycles.use_auto_tile = False`
+- Old fixes: overlapping room UVs → own UV packing, one piece per face
 
-## Result ✅
-The fixed room looks great in Godot.
-
-## Later ideas 🗺️
-- More lighting versions (morning, noon, evening, cloudy, night on/off) after the room details are finished
-- Faster bake script
-- Campus: bake indoors, use Godot sun and sky outdoors; start with one famous landmark
-- `Models/` subfolders: dorm, buildings, trees, roads
+## Left to do 🗺️
+- Check the newest compound script result in Blender and save
+- Fix the 15 m gap and the ground edge
+- Add compound 2
+- Detail the buildings from my photos of different angles
+- Bring the compound into Godot (indoors baked, outdoors sun and sky)
+- Later: more lighting versions (morning, noon, evening, night)
